@@ -155,3 +155,31 @@ body {
     .pf-prose p { font-size: 16.5px; }
     .pf-certs li, .pf-facts div { padding-inline: 4px; }
 }
+
+/* language switch */
+.pf-lang { display: inline-flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--pf-line); border-radius: 999px; background: #111; }
+.pf-lang button { min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: #cfcfc9; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.pf-lang button[aria-pressed='true'] { background: var(--pf-lime); color: var(--pf-ink); }
+.pf-lang button:focus-visible { outline: 2px solid var(--pf-lime); outline-offset: 2px; }
+
+@media (max-width: 699px) {
+    .pf-head { row-gap: 8px; }
+    .pf-brand { flex: 1 1 auto; }
+    .pf-lang { order: 1; }
+    .pf-nav { order: 2; flex: 1 1 100%; }
+}
+
+/* English mode: text headlines replace the Arabic display artwork */
+.pf-h1-en, .pf-h2-en { display: none; }
+html[data-lang='en'] .pf-art { display: none; }
+html[data-lang='en'] .pf-h1-en { display: block; margin: 16px 0 2px; max-width: 20em; font-size: clamp(30px, 5.6vw, 54px); font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; color: var(--pf-ink); }
+html[data-lang='en'] .pf-h1-en .pf-hi { display: inline-block; background: var(--pf-ink); color: var(--pf-lime); border-radius: 0.24em; padding: 0 0.2em; }
+html[data-lang='en'] .pf-h1-en .pf-dim { color: #8b8d80; }
+html[data-lang='en'] .pf-h2-en { display: block; margin: 4px auto 14px; max-width: 24em; text-align: center; font-size: clamp(26px, 4.6vw, 42px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: #fff; }
+html[data-lang='en'] .pf-h2-en .pf-hi { color: var(--pf-lime); }
+html[data-lang='en'] .pf-h2-en .pf-u { border-bottom: 0.1em solid var(--pf-lime); padding-bottom: 0.03em; }
+
+/* English mode: mirror the layout and align Latin text left */
+html[dir='ltr'] .pf { direction: ltr; }
+html[dir='ltr'] .pf-prose p, html[dir='ltr'] .pf-sub, html[dir='ltr'] .pf-lede { text-align: left; }
+html[dir='ltr'] .pf-lede, html[dir='ltr'] .pf-h2-en, html[dir='ltr'] .pf-eyebrow { text-align: center; }
